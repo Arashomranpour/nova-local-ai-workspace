@@ -1,0 +1,42 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {python-version: ["3.11", "3.13"]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python-version }}"}
+      - run: pip install requests pytest mcp pypdf verifier-mcp ruff
+      - run: ruff check .
+      - name: Tests (agent, guardrails, calendar, research, web UI bridge over real HTTP/SSE)
+        run: python -m pytest -q tests
+      - name: Eval harness (mock model - guardrail and routing regression gate)
+        run: python evals/run_evals.py --mock --min-pass 1.0
+      - run: python evals/run_rag_eval.py --min-recall 0.9
+      - run: python evals/run_triage_eval.py --min-acc 0.8
+      - run: python evals/run_guardrail_eval.py
+      - uses: actions/upload-artifact@v4
+        with: {name: eval-results, path: evals/results.md}
+  windows-exe:
+    runs-on: windows-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pyinstaller
+      - run: pyinstaller --noconfirm local_workspace.spec
+      - name: Smoke test the packaged exe (serves the UI, then exits)
+        shell: pwsh
+        run: |
+          $p = Start-Process dist\Nova\Nova.exe -ArgumentList "--browser","--port","8765" -PassThru
+          Start-Sleep 12
+          $r = Invoke-WebRequest http://127.0.0.1:8765/ -UseBasicParsing
+          if ($r.StatusCode -ne 200 -or $r.Content -notmatch "Nova") { throw "UI not served" }
+          Stop-Process $p -Force
+      - run: Compress-Archive dist\Nova Nova-windows.zip
+      - uses: actions/upload-artifact@v4
+        with: {name: Nova-windows, path: Nova-windows.zip}

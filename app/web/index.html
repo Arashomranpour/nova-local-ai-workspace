@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>Nova - Local AI Workspace</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="grain"></i></div>
+<div class="app">
+  <aside class="glass sidebar" id="sidebar">
+    <div class="brand"><span class="logo"></span><div><b>Nova</b><small>Local AI Workspace</small></div></div>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="navsearch" placeholder="Search tools  (Ctrl+K)" autocomplete="off"></label>
+    <nav id="nav"></nav>
+    <div class="sidefoot"><div id="datechip" class="datechip"></div></div>
+  </aside>
+  <main class="main">
+    <header class="glass topbar">
+      <div class="seg" id="providerseg"><button data-p="ollama">Ollama</button><button data-p="groq">Groq</button></div>
+      <select id="modelsel" class="pill"></select>
+      <button class="btn accent" id="applymodel">Apply</button>
+      <span class="grow"></span>
+      <span class="chip" id="chip-guard" title="Guardrails">Guardrails</span>
+      <span class="chip" id="chip-tg" title="Telegram bot">Telegram</span>
+      <span class="chip" id="chip-mcp" title="MCP servers">MCP</span>
+      <span class="chip meter" id="meter" title="Tokens this session">0 tokens</span>
+      <button class="icon-btn" id="btn-settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </header>
+    <section class="glass chat">
+      <div class="chat-head"><h2>Conversation</h2><button class="btn ghost" id="btn-clear">New chat</button></div>
+      <div class="messages" id="messages"><div class="empty" id="empty"><div class="logo big"></div><h1>What can I help with?</h1><p>Chat, or pick a tool on the left. Try <code>/today</code>, <code>/research</code>, <code>/docs</code> or <code>/plan</code>.</p><div class="suggest" id="suggest"></div></div></div>
+      <div class="composer">
+        <div class="slash" id="slash" hidden></div>
+        <textarea id="input" rows="1" placeholder="Message Nova...  (Enter to send, Shift+Enter for a new line)"></textarea>
+        <button class="send" id="btn-send" title="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="send stop" id="btn-stop" title="Stop" hidden><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="scrim" id="scrim" hidden><div class="glass panel" id="panel"><div class="panel-head"><h2 id="panel-title"></h2><button class="icon-btn" id="panel-close" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="panel-body" id="panel-body"></div></div></div>
+<div class="scrim modal" id="confirm" hidden><div class="glass dialog"><h3>Confirm action</h3><pre id="confirm-text"></pre><div class="row end"><button class="btn ghost" id="confirm-no">Deny</button><button class="btn accent" id="confirm-yes">Approve</button></div></div></div>
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "enabled": false,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:\\\\Users\\\\YOUR_USER\\\\Documents"
+      ],
+      "env": {}
+    },
+    "fetch": {
+      "enabled": false,
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {}
+    },
+    "git": {
+      "enabled": false,
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "C:\\\\path\\\\to\\\\repository"
+      ],
+      "env": {}
+    },
+    "verifier": {
+      "enabled": true,
+      "command": "{python}",
+      "args": [
+        "-m",
+        "verifier_mcp.server"
+      ],
+      "env": {},
+      "autoApprove": [
+        "verify_math",
+        "validate_schema",
+        "check_units",
+        "test_regex",
+        "verify_sql"
+      ]
+    }
+  }
+}

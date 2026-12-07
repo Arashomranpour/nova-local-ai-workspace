@@ -1,0 +1,101 @@
+{
+  "model": "llama3.2:3b",
+  "ollama_url": "http://localhost:11434",
+  "workspace": "%USERPROFILE%\\Documents\\AI_Harness_Workspace",
+  "max_tool_rounds": 6,
+  "active_provider": "ollama",
+  "groq_model": "openai/gpt-oss-20b",
+  "fallback_provider": false,
+  "large_provider": "groq",
+  "large_model": "",
+  "token_budget": 0,
+  "context_tokens": 6000,
+  "prices": {},
+  "tool_policy": {},
+  "telegram": {
+    "enabled": false,
+    "allowed_user_ids": [],
+    "daily_token_limit": 60000,
+    "turn_token_budget": 8000,
+    "context_tokens": 3000,
+    "tool_policy": {},
+    "stream_replies": true,
+    "stream_interval": 1.5,
+    "quick_buttons": true
+  },
+  "proactive": {
+    "enabled": false,
+    "brief": {
+      "enabled": true,
+      "time": "07:30",
+      "location": "",
+      "weather": true,
+      "emails": true,
+      "catchup_hours": 4
+    },
+    "alerts": {
+      "enabled": true,
+      "interval_minutes": 10,
+      "categories": [
+        "urgent",
+        "suspicious"
+      ],
+      "max_per_hour": 6,
+      "show_snippet": true
+    },
+    "quiet_hours": {
+      "enabled": true,
+      "start": "22:00",
+      "end": "07:00"
+    },
+    "use_llm_triage": false
+  },
+  "guardrails": {
+    "enabled": true,
+    "input": {
+      "injection": "warn",
+      "secrets": "redact",
+      "pii": "off",
+      "blocked_patterns": []
+    },
+    "privacy": {
+      "redact_pii_for_cloud": true,
+      "scope": "cloud",
+      "kinds": [
+        "email",
+        "phone",
+        "iban",
+        "card",
+        "id",
+        "ssn"
+      ]
+    },
+    "output": {
+      "secrets": "redact",
+      "blocked_patterns": [],
+      "block_message": "I can't show that response (blocked by your guardrail settings)."
+    },
+    "tools": {
+      "path_guard": true,
+      "blocked_write_extensions": [
+        ".exe",
+        ".bat",
+        ".cmd",
+        ".ps1",
+        ".sh",
+        ".dll",
+        ".vbs",
+        ".msi",
+        ".reg",
+        ".lnk",
+        ".scr"
+      ],
+      "max_recipients": 5,
+      "block_secrets_in_args": true
+    }
+  },
+  "tray": {
+    "enabled": true,
+    "close_to_tray": true
+  }
+}

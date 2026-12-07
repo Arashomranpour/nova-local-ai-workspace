@@ -1,0 +1,14 @@
+requests>=2.31.0
+pypdf>=4.0.0
+ddgs>=9.0.0
+google-api-python-client>=2.120.0
+google-auth-httplib2>=0.2.0
+google-auth-oauthlib>=1.2.0
+argostranslate>=1.9.6
+langdetect>=1.0.9
+mcp>=1.0.0
+keyring>=24.0.0
+verifier-mcp>=0.2.1
+pystray>=0.19.5   # optional: system-tray icon
+Pillow>=10.0.0    # optional: tray icon image
+pywebview>=5.0   # native window for the glass UI (falls back to your browser)

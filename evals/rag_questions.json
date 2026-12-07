@@ -1,0 +1,50 @@
+[
+ {
+  "q": "How much remote income do I need for the Spanish nomad visa?",
+  "source": "visa.md"
+ },
+ {
+  "q": "How long does visa processing take?",
+  "source": "visa.md"
+ },
+ {
+  "q": "What is the Spanish social security cap?",
+  "source": "tax_spain.md"
+ },
+ {
+  "q": "What is the highest IRPF rate?",
+  "source": "tax_spain.md"
+ },
+ {
+  "q": "Why is there a 60% marginal tax rate in the UK?",
+  "source": "uk_tax.md"
+ },
+ {
+  "q": "What is the UK personal allowance?",
+  "source": "uk_tax.md"
+ },
+ {
+  "q": "Which port does Ollama use?",
+  "source": "ollama.md"
+ },
+ {
+  "q": "How do I download a model for Ollama?",
+  "source": "ollama.md"
+ },
+ {
+  "q": "What HTTP error does Groq return when rate limited?",
+  "source": "groq.md"
+ },
+ {
+  "q": "How are API keys sent to Groq?",
+  "source": "groq.md"
+ },
+ {
+  "q": "What transports does MCP support?",
+  "source": "mcp.md"
+ },
+ {
+  "q": "Which are common starter MCP servers?",
+  "source": "mcp.md"
+ }
+]
